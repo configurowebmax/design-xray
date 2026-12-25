@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design.md X-Ray</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="logo-mark">
+          <span class="logo-dot"></span>
+        </div>
+        <div>
+          <h1>Design.md <span class="accent">X-Ray</span></h1>
+          <p class="subtitle">Live Extractor &amp; 134 Design Systems</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="xray" role="tab" aria-selected="true">
+          <span class="tab-dot"></span> X-Ray Live
+        </button>
+        <button class="tab" data-tab="brands" role="tab" aria-selected="false">
+          134 Brands
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: LIVE X-RAY -->
+    <main id="tab-xray" class="panel active">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">LIVE DOM SCANNER</span>
+          <h2>Extract any website into a ready-to-use <code>DESIGN.md</code></h2>
+          <p>Open any site (like <code>nike.com/xl/nrc-app</code>) and run X-Ray to lock colors, fonts, and CTA tokens.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="btn-scan" class="btn-primary">
+            <span class="scan-icon">◎</span>
+            <span>Scan Active Page</span>
+          </button>
+          <button id="btn-overlay-toggle" class="btn-ghost" disabled title="Toggle X-Ray HUD on page">
+            HUD: OFF
+          </button>
+        </div>
+        <div class="hero-subactions">
+          <button id="btn-hover-toggle" class="btn-ghost full" title="Inspect any element on hover and click to copy CSS">
+            ⌖ Hover Inspector: OFF
+          </button>
+        </div>
+      </section>
+
+      <div id="xray-empty" class="empty-state">
+        <div class="radar">
+          <div class="radar-ring"></div>
+          <div class="radar-core"></div>
+        </div>
+        <p>Click <strong>Scan Active Page</strong> to fire the X-Ray beam and inspect the current tab.</p>
+      </div>
+
+      <div id="xray-results" class="results hidden">
+        <section class="site-meta">
+          <div>
+            <div class="site-host" id="res-host">—</div>
+            <div class="site-title" id="res-title">—</div>
+          </div>
+          <span class="mode-badge" id="res-mode">LIGHT</span>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Color Palette</h3>
+            <span class="hint">Click swatch to copy HEX</span>
+          </div>
+          <div id="res-palette" class="swatch-grid"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Typography</h3>
+            <span class="hint" id="res-font-count">0 fonts</span>
+          </div>
+          <div id="res-fonts" class="font-list"></div>
+          <div id="res-type-scale" class="type-scale"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>Detected CTA &amp; Radii</h3>
+          </div>
+          <div id="res-cta-preview" class="cta-stage"></div>
+          <div id="res-radii" class="chip-row"></div>
+        </section>
+
+        <section class="export-bar">
+          <button id="btn-copy-md" class="btn-primary">Copy DESIGN.md</button>
+          <button id="btn-download-md" class="btn-secondary">Download .md</button>
+        </section>
+        <section class="export-subbar">
+          <button id="btn-copy-css" class="btn-ghost full">Copy CSS Variables (:root)</button>
+        </section>
+
+        <details class="card md-preview-wrap">
+          <summary>Preview Generated DESIGN.md</summary>
+          <pre id="res-md-preview" class="md-code"></pre>
+        </details>
+      </div>
+    </main>
+
+    <!-- TAB 2: 134 BRANDS -->
+    <main id="tab-brands" class="panel">
+      <div class="search-bar">
+        <input id="brand-search" type="search" placeholder="Search 134 brands (Nike, Stripe, Linear, Nintendo...)" autocomplete="off" />
+      </div>
+      <div id="category-pills" class="category-pills"></div>
+
+      <!-- Morph Preview Stage -->
+      <section id="morph-stage" class="morph-stage hidden">
+        <div class="morph-header">
+          <div>
+            <span class="eyebrow" id="morph-cat">CATEGORY</span>
+            <h2 id="morph-name">Brand Name</h2>
+          </div>
+          <button id="btn-close-morph" class="btn-icon" title="Close preview">✕</button>
+        </div>
+        <p id="morph-tagline" class="morph-tagline"></p>
+
+        <div id="morph-card" class="morph-card">
+          <div class="morph-nav">
+            <span class="morph-brand-pill" id="morph-mini-logo">BRAND</span>
+            <span class="morph-nav-dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="morph-hero-title" id="morph-hero-title">Design at the speed of thought.</div>
+          <div class="morph-hero-sub" id="morph-hero-sub">Live token preview — colors, surface &amp; typography morphed from DESIGN.md.</div>
+          <div class="morph-cta-row">
+            <span class="morph-cta-primary" id="morph-cta-primary">Get Started</span>
+            <span class="morph-cta-ghost" id="morph-cta-ghost">Explore Docs</span>
+          </div>
+        </div>
+
+        <div id="morph-swatches" class="morph-swatches"></div>
+
+        <div class="morph-actions">
+          <button id="btn-brand-copy" class="btn-primary">Copy DESIGN.md</button>
+          <button id="btn-brand-download" class="btn-secondary">Download</button>
+        </div>
+        <div class="morph-actions secondary-row">
+          <button id="btn-brand-skin" class="btn-accent">✦ Skin Active Page</button>
+          <button id="btn-brand-reset" class="btn-ghost">Reset Page</button>
+        </div>
+      </section>
+
+      <div id="brands-grid" class="brands-grid"></div>
+    </main>
+
+    <div id="toast" class="toast hidden">Copied to clipboard</div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
