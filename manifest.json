@@ -2,6 +2,8 @@
   "manifest_version": 3,
   "name": "Design.md X-Ray — Awesome Design Systems",
   "version": "1.0.0",
+  "author": "ConfiguroWeb",
+  "homepage_url": "https://configuroweb.com/design-xray-extension-chrome-design-md-ia",
   "description": "Scan any website with a cinematic X-Ray overlay to extract its DESIGN.md, or browse 134 curated brand design systems.",
   "permissions": [
     "sidePanel",

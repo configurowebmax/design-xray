@@ -780,6 +780,34 @@ button {
   overflow: hidden;
 }
 
+/* Footer */
+.app-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.app-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.app-footer a:hover {
+  color: var(--emerald);
+}
+
+.app-footer .sep {
+  opacity: 0.4;
+}
+
 /* Toast */
 .toast {
   position: fixed;
