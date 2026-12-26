@@ -2,8 +2,7 @@
 
 > **100% local, zero-API Chrome Side Panel extension** that X-Ray scans any live website into an AI-ready `DESIGN.md` — plus an offline gallery of **134 curated brand design systems**.
 
-<!-- Replace with your YouTube thumbnail / animated demo GIF -->
-<!-- ![Design.md X-Ray Demo](./demo.gif) -->
+![Design X-Ray — Chrome Side Panel Extension](./assets/design-x-ray.jpeg)
 
 ## Features
 
